@@ -1,0 +1,516 @@
+% ============================================================
+% LAPORAN PRAKTIKUM ALGORITMA DAN PEMROGRAMAN
+% Modul 6: List dan Tuple
+% Compile dengan pdfLaTeX
+% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Font sederhana ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+
+% ---------- Tata letak ----------
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{ragged2e}
+\justifying
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---------- Paket umum ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\hypersetup{hidelinks}
+
+% ---------- Format heading ----------
+\titleformat{\section}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\bfseries\fontsize{12pt}{14pt}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\setlist[enumerate]{leftmargin=1.1cm,itemsep=0pt,topsep=2pt}
+\setlist[itemize]{leftmargin=1.1cm,itemsep=0pt,topsep=2pt}
+
+% ---------- Helper template ----------
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+\newcommand{\imageplaceholder}[1]{%
+  \begin{center}
+  \fbox{\parbox[c][5.5cm][c]{0.88\textwidth}{\centering\textit{[#1]}}}
+  \end{center}
+}
+
+\begin{document}
+
+% ============================================================
+% COVER
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+{\bfseries\fontsize{16pt}{19pt}\selectfont LAPORAN PRAKTIKUM\par}
+\vspace{0.25cm}
+{\bfseries\fontsize{16pt}{19pt}\selectfont ALGORITMA DAN PEMROGRAMAN\par}
+\vspace{0.45cm}
+{\bfseries\fontsize{14pt}{17pt}\selectfont MODUL 6\par}
+\vspace{0.15cm}
+{\bfseries\fontsize{14pt}{17pt}\selectfont LIST DAN TUPLE\par}
+
+\vspace{1.2cm}
+
+\IfFileExists{logo_telkom_university.png}{%
+  \includegraphics[width=0.34\textwidth]{logo_telkom_university.png}%
+}{%
+  \IfFileExists{../logo_telkom_university.png}{%
+    \includegraphics[width=0.34\textwidth]{../logo_telkom_university.png}%
+  }{%
+    \IfFileExists{../../logo_telkom_university.png}{%
+      \includegraphics[width=0.34\textwidth]{../../logo_telkom_university.png}%
+    }{%
+      \fbox{\parbox[c][3.5cm][c]{0.34\textwidth}{\centering\textit{[Logo Telkom University]}}}%
+    }%
+  }%
+}
+
+\vspace{1.2cm}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\bfseries}p{2.3cm} p{0.35cm} p{8.4cm}}
+NAMA  & : & DENDRA DE TAMA \\
+NIM   & : & 108052600034 \\
+KELAS & : & SS1SI-50-REG-01 \\
+PRODI & : & S1 SISTEM INFORMASI \\
+\end{tabular}
+
+\vfill
+
+{\bfseries TELKOM UNIVERSITY SURABAYA\par}
+{\bfseries FAKULTAS REKAYASA INDUSTRI\par}
+{\bfseries PROGRAM STUDI S1 SISTEM INFORMASI\par}
+\vspace{0.2cm}
+{\bfseries TAHUN AKADEMIK 2025/2026\par}
+
+\end{center}
+\end{titlepage}
+
+% ============================================================
+% PENDAHULUAN
+% ============================================================
+\section{PENDAHULUAN}
+Dalam pengolahan data berskala banyak, penyimpanan nilai secara individual menggunakan variabel terpisah (seperti \texttt{nilai1}, \texttt{nilai2}, hingga \texttt{nilaiN}) tidak praktis dan tidak mendukung pemrosesan dinamis menggunakan perulangan. Untuk mengatasi keterbatasan tersebut, Python menyediakan struktur data koleksi terurut yang memungkinkan penyimpanan banyak elemen dalam satu wadah variabel, yaitu \textbf{list} dan \textbf{tuple}.
+
+\textbf{List} adalah tipe data koleksi berurutan (\textit{ordered sequence}) yang ditulis menggunakan tanda kurung siku \texttt{[ ]} dan dipisahkan oleh tanda koma. Setiap elemen di dalam list memiliki posisi numerik yang disebut indeks, dimulai dari \texttt{0} untuk elemen pertama hingga \texttt{len(list) - 1} untuk elemen terakhir, serta mendukung pengindeksan negatif dari \texttt{-1} untuk mengakses elemen dari belakang. Keunggulan utama list terletak pada sifatnya yang dapat diubah (\textit{mutable}), sehingga isinya dapat dimodifikasi setelah dibuat melalui penggantian indeks maupun pemanggilan metode bawaan seperti \texttt{append()}, \texttt{insert()}, \texttt{remove()}, dan \texttt{pop()}. Selain itu, Python mendukung teknik \textit{slicing} dengan format \texttt{data[awal:akhir:langkah]} untuk mengambil sebagian elemen secara efisien, serta operator keanggotaan \texttt{in}.
+
+Berbeda dengan list, \textbf{tuple} ditulis menggunakan tanda kurung biasa \texttt{( )} dan bersifat tidak dapat diubah (\textit{immutable}). Setelah didefinisikan, elemen di dalam tuple tidak dapat ditambah, dihapus, maupun ditimpa; upaya pengubahan elemen akan membangkitkan galat \texttt{TypeError}. Karakteristik ini menjadikan tuple ideal untuk menyimpan data konstan yang tidak boleh berubah (seperti daftar nama hari atau koordinat) serta untuk mengembalikan lebih dari satu nilai sekaligus dari sebuah fungsi melalui mekanisme \textit{tuple unpacking}.
+
+Dengan menyimpan data ke dalam list, pola pengolahan data yang telah dipelajari sebelumnya---seperti akumulator, pencacah, penyaringan, dan pencarian nilai ekstrem---dapat diterapkan secara berulang kali terhadap kumpulan data yang sama tanpa harus membaca ulang masukan dari pengguna. Lebih lanjut, posisi suatu elemen di dalam list dapat ditemukan menggunakan algoritma \textbf{pencarian linier berpenanda} (\textit{linear search with sentinel}), yang memeriksa elemen satu per satu hingga target ditemukan atau seluruh elemen selesai ditelusuri, dan mengembalikan nilai \texttt{-1} apabila target tidak tersedia.
+
+Praktikum Modul 6 (Week 11 pada modul ajar) mencakup lima latihan terbimbing dan satu studi kasus terpadu, meliputi pengaksesan dan \textit{slicing} list (\texttt{latihan1.py}), manipulasi isi list (\texttt{latihan2.py}), pengisian list dari masukan pengguna dan penelusuran ganda (\texttt{latihan3.py}), pencarian linier berpenanda (\texttt{latihan4.py}), penggunaan tuple dan fungsi nilai ekstrem (\texttt{latihan5.py}), serta sistem rekapitulasi nilai kelas menggunakan dua list sejajar (\texttt{studi\_kasus.py}).
+
+\subsection{Tujuan Praktikum}
+\begin{enumerate}
+    \item Memahami konsep struktur data list, pengindeksan positif dan negatif, fungsi \texttt{len()}, teknik \textit{slicing}, serta operator keanggotaan \texttt{in} pada Python 3.
+    \item Mengimplementasikan manipulasi elemen list yang bersifat \textit{mutable} menggunakan metode \texttt{append()}, \texttt{insert()}, \texttt{remove()}, dan \texttt{pop()}.
+    \item Menerapkan pengisian list secara dinamis melalui perulangan serta melakukan penelusuran ganda (\textit{multi-pass traversal}) untuk menghitung rata-rata dan pencacah bersyarat.
+    \item Merancang algoritma pencarian linier berpenanda (\textit{linear search}) yang mengembalikan indeks posisi elemen atau nilai penanda \texttt{-1} jika tidak ditemukan.
+    \item Memahami perbedaan sifat list (\textit{mutable}) dan tuple (\textit{immutable}), serta memanfaatkan tuple untuk mengembalikan banyak nilai sekaligus dari suatu fungsi (\textit{tuple unpacking}).
+    \item Merancang aplikasi rekapitulasi nilai kelas menggunakan dua list sejajar (\texttt{nama} dan \texttt{nilai}) tanpa memanfaatkan fungsi bawaan \texttt{sum()}, \texttt{max()}, maupun \texttt{index()}.
+\end{enumerate}
+
+% ============================================================
+% LANGKAH PERCOBAAN
+% ============================================================
+\section{LANGKAH--LANGKAH PERCOBAAN}
+
+\subsection{Percobaan 1: Membuat dan Mengakses List (latihan1.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program bertujuan mendemonstrasikan pembuatan list statis berisi lima nama mata kuliah, pengaksesan elemen menggunakan indeks positif maupun negatif, pembacaan panjang list dengan fungsi \texttt{len()}, pengambilan irisan sub-list (\textit{slicing}), serta pengecekan keberadaan elemen menggunakan operator \texttt{in}.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Tidak ada masukan dinamis dari pengguna (list \texttt{mapel} didefinisikan secara langsung di dalam kode sumber).
+        \item Keluaran: Nama mata kuliah pertama, mata kuliah terakhir, jumlah mata kuliah, tiga elemen pertama, dua elemen terakhir, serta pesan konfirmasi apabila \texttt{"Alpro"} terdapat di dalam list.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program.
+        \item Inisialisasi list \texttt{mapel} dengan lima string: \texttt{["Alpro", "Matdis", "PTI", "Bahasa Inggris", "Agama"]}.
+        \item Cetak elemen pertama melalui indeks \texttt{mapel[0]}.
+        \item Cetak elemen terakhir melalui indeks negatif \texttt{mapel[-1]}.
+        \item Cetak banyaknya elemen melalui fungsi \texttt{len(mapel)}.
+        \item Cetak tiga elemen pertama menggunakan \textit{slicing} \texttt{mapel[0:3]}.
+        \item Cetak dua elemen terakhir menggunakan \textit{slicing} \texttt{mapel[-2:]}.
+        \item Uji keanggotaan: jika \texttt{"Alpro"} ada di dalam \texttt{mapel}, cetak pesan \texttt{"Alpro ada di jadwal semester ini"}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Percobaan 2: Mengubah Isi List (latihan2.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program mendemonstrasikan sifat \textit{mutable} pada list dengan melakukan serangkaian operasi modifikasi terhadap daftar belanja (\texttt{keranjang}), mulai dari list kosong, penambahan elemen di akhir dan di indeks tertentu, pembaruan elemen, hingga penghapusan elemen berdasarkan nilai dan posisi akhir.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Tidak ada masukan dinamis konsol (data barang diinisialisasi melalui argumen metode list).
+        \item Keluaran: Keadaan list \texttt{keranjang} pada setiap tahap modifikasi, nilai elemen yang diambil oleh \texttt{pop()}, isi akhir list, serta jumlah barang tersisa.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program.
+        \item Inisialisasi list kosong \texttt{keranjang = []} dan cetak kondisinya.
+        \item Tambahkan \texttt{"roti"}, \texttt{"susu"}, dan \texttt{"telur"} secara berurutan menggunakan \texttt{append()}, lalu cetak list.
+        \item Sisipkan \texttt{"keju"} pada indeks ke-1 menggunakan \texttt{insert(1, "keju")}, lalu cetak list.
+        \item Ubah elemen pada indeks ke-0 menjadi \texttt{"roti gandum"}, lalu cetak list.
+        \item Hapus elemen bernilai \texttt{"susu"} menggunakan \texttt{remove("susu")}, lalu cetak list.
+        \item Ambil dan hapus elemen terakhir dengan \texttt{pop()}, simpan ke variabel \texttt{terakhir}, lalu cetak nilai \texttt{terakhir}, isi akhir \texttt{keranjang}, dan panjangnya via \texttt{len(keranjang)}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Percobaan 3: Mengisi List dari Input dan Plan Akumulator (latihan3.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program membaca data suhu harian sebanyak $n$ hari ke dalam sebuah list, lalu menelusuri list tersebut dua kali: penelusuran pertama untuk mengakumulasi total suhu dan menghitung nilai rata-rata, sedangkan penelusuran kedua untuk mencacah banyaknya hari dengan suhu di atas rata-rata.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Bilangan bulat jumlah hari (\texttt{n}) dan deretan nilai suhu bertipe \texttt{float} untuk setiap hari.
+        \item Keluaran: Daftar seluruh suhu dalam list, nilai rata-rata suhu yang dibulatkan dua desimal, serta jumlah hari yang suhunya melebihi rata-rata.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program.
+        \item Baca jumlah hari \texttt{n} dan siapkan list kosong \texttt{suhu = []}.
+        \item Lakukan perulangan \texttt{for} sebanyak \texttt{n} kali: baca masukan suhu bertipe \texttt{float} ke variabel \texttt{s}, lalu tambahkan ke list dengan \texttt{suhu.append(s)}.
+        \item Inisialisasi \texttt{total = 0}, telusuri setiap elemen \texttt{s} dalam \texttt{suhu} untuk menjumlahkan \texttt{total = total + s}, lalu hitung \texttt{rata = total / len(suhu)}.
+        \item Inisialisasi pencacah \texttt{di\_atas = 0}, telusuri kembali setiap elemen \texttt{s} dalam \texttt{suhu}: jika \texttt{s > rata}, naikkan \texttt{di\_atas = di\_atas + 1}.
+        \item Cetak isi list \texttt{suhu}, nilai \texttt{round(rata, 2)}, dan nilai \texttt{di\_atas}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Percobaan 4: Pencarian Linier Berpenanda (latihan4.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program mengimplementasikan fungsi pencarian linier berpenanda \texttt{cari\_posisi(data, target)} untuk mencari judul buku di dalam sebuah list daftar buku. Jika ditemukan, program menampilkan nomor rak (indeks ditambah satu); jika tidak ditemukan, program menampilkan pesan ketidaksediaan.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Teks judul buku yang ingin dicari (\texttt{judul}).
+        \item Keluaran: Informasi nomor rak tempat buku berada (\texttt{hasil + 1}) atau pemberitahuan bahwa buku tidak tersedia.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program.
+        \item Definisikan fungsi \texttt{cari\_posisi(data, target)}:
+        \begin{itemize}
+            \item Inisialisasi \texttt{posisi = -1} dan \texttt{i = 0}.
+            \item Selama \texttt{i < len(data) and posisi == -1}: jika \texttt{data[i] == target}, tetapkan \texttt{posisi = i}; naikkan \texttt{i = i + 1}.
+            \item Kembalikan nilai \texttt{posisi}.
+        \end{itemize}
+        \item Inisialisasi list \texttt{buku} berisi lima judul buku.
+        \item Baca masukan judul buku ke variabel \texttt{judul} dan panggil \texttt{hasil = cari\_posisi(buku, judul)}.
+        \item Jika \texttt{hasil == -1}, cetak bahwa buku tidak tersedia; selain itu cetak nomor rak \texttt{hasil + 1}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Percobaan 5: Tuple dan Nilai Ekstrem (latihan5.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program memadukan struktur data tuple yang bersifat \textit{immutable} untuk menyimpan nama hari kerja (\texttt{Senin} s.d. \texttt{Jumat}) dengan list jumlah langkah harian, serta mendefinisikan fungsi \texttt{min\_maks(data)} yang mengembalikan nilai terkecil dan terbesar sekaligus dalam bentuk tuple.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Tidak ada masukan dinamis konsol (tuple \texttt{hari} dan list \texttt{langkah} didefinisikan di dalam kode sumber).
+        \item Keluaran: Jumlah langkah paling sedikit, langkah paling banyak, serta rincian jumlah langkah untuk masing-masing hari dari Senin hingga Jumat.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program.
+        \item Definisikan fungsi \texttt{min\_maks(data)}:
+        \begin{itemize}
+            \item Inisialisasi \texttt{terkecil = data[0]} dan \texttt{terbesar = data[0]}.
+            \item Telusuri setiap elemen \texttt{x} di dalam \texttt{data}: jika \texttt{x < terkecil}, perbarui \texttt{terkecil = x}; jika \texttt{x > terbesar}, perbarui \texttt{terbesar = x}.
+            \item Kembalikan tuple \texttt{(terkecil, terbesar)}.
+        \end{itemize}
+        \item Definisikan tuple \texttt{hari} dan list \texttt{langkah}.
+        \item Panggil fungsi dengan \textit{tuple unpacking}: \texttt{kecil, besar = min\_maks(langkah)}, lalu cetak keduanya.
+        \item Lakukan perulangan \texttt{for i in range(len(hari))} untuk mencetak pasangan \texttt{hari[i]} dan \texttt{langkah[i]}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Percobaan 6: Studi Kasus Rekap Nilai Kelas (studi\_kasus.py)}
+\begin{enumerate}
+    \item Pemahaman Persoalan: Program membangun aplikasi rekapitulasi nilai mahasiswa menggunakan dua list sejajar (\texttt{nama} dan \texttt{nilai}, di mana \texttt{nama[i]} adalah pemilik \texttt{nilai[i]}). Tanpa memakai fungsi bawaan \texttt{sum()}, \texttt{max()}, ataupun \texttt{index()}, program menghitung rata-rata kelas, menemukan nilai tertinggi beserta pemiliknya, menampilkan daftar mahasiswa yang perlu remedial ($\text{nilai} < \text{KKM}$, dengan $\text{KKM} = 70$), mencari nilai mahasiswa berdasarkan nama, serta menghitung jumlah lulus, remedial, dan persentase kelulusan kelas sebagai tantangan tambahan.
+    \item Data Masukan/Keluaran:
+    \begin{itemize}
+        \item Masukan: Bilangan bulat \texttt{jumlah\_mahasiswa}, pasangan teks \texttt{nama\_mhs} dan angka \texttt{nilai\_mhs} (\texttt{float}) untuk tiap mahasiswa, serta teks nama mahasiswa yang dicari (\texttt{target}).
+        \item Keluaran: Rata-rata kelas (dibulatkan dua desimal), nilai tertinggi beserta nama pemiliknya, daftar mahasiswa remedial (atau \texttt{"- tidak ada"}), hasil pencarian nilai mahasiswa target, serta jumlah lulus, jumlah remedial, dan persentase kelulusan kelas.
+    \end{itemize}
+    \item Penyusunan Algoritma:
+    \begin{enumerate}[label=\alph*.]
+        \item Mulai program dan tetapkan konstanta \texttt{KKM = 70}.
+        \item Definisikan fungsi modular yang dibutuhkan:
+        \begin{itemize}
+            \item \texttt{hitung\_rata(data)}: jika panjang data 0 kembalikan 0; jika tidak, akumulasikan total elemen dan kembalikan \texttt{round(total / len(data), 2)}.
+            \item \texttt{cari\_tertinggi(data)}: lacak \texttt{indeks\_tertinggi} mulai dari 0 dengan membandingkan setiap elemen, lalu kembalikan tuple \texttt{(data[indeks\_tertinggi], indeks\_tertinggi)}.
+            \item \texttt{cari\_nama(daftar, target)}: lakukan pencarian linier berpenanda (\texttt{posisi = -1}) dan kembalikan indeks posisi atau \texttt{-1}.
+            \item \texttt{hitung\_lulus(data)}: cacah elemen $\ge \text{KKM}$ sebagai \texttt{jumlah\_lulus} dan sisanya sebagai \texttt{jumlah\_remedial}, lalu kembalikan tuple \texttt{(jumlah\_lulus, jumlah\_remedial)}.
+        \end{itemize}
+        \item Pada program utama, siapkan list kosong \texttt{nama} dan \texttt{nilai}, baca \texttt{jumlah\_mahasiswa}, lalu isi kedua list menggunakan perulangan \texttt{for}.
+        \item Jika \texttt{jumlah\_mahasiswa == 0}, tampilkan pesan data kosong agar terhindar dari galat indeks dan pembagian nol.
+        \item Selain itu, cetak rata-rata kelas via \texttt{hitung\_rata(nilai)}, lakukan \textit{unpacking} \texttt{tinggi, idx = cari\_tertinggi(nilai)} untuk mencetak nilai tertinggi beserta \texttt{nama[idx]}, telusuri list untuk mencetak mahasiswa remedial, cari nama \texttt{target} via \texttt{cari\_nama(nama, target)}, serta hitung dan tampilkan rekap kelulusan dan persentasenya melalui \texttt{hitung\_lulus(nilai)}.
+        \item Selesai.
+    \end{enumerate}
+\end{enumerate}
+
+% ============================================================
+% HASIL DAN ANALISIS
+% ============================================================
+\section{HASIL DAN ANALISIS PERCOBAAN}
+
+Pada bagian ini disajikan algoritma terperinci, dokumentasi luaran eksekusi program, serta analisis teknis terhadap enam percobaan praktikum Python 3 pada Modul 6 mengenai List dan Tuple.
+
+\subsection{Percobaan 1: Membuat dan Mengakses List}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program.
+    \item Inisialisasi list \texttt{mapel} berisi lima string nama mata kuliah.
+    \item Cetak elemen indeks \texttt{0} (\texttt{"Alpro"}) dan indeks \texttt{-1} (\texttt{"Agama"}).
+    \item Cetak panjang list melalui \texttt{len(mapel)} yang bernilai 5.
+    \item Lakukan \textit{slicing} \texttt{mapel[0:3]} untuk mengambil indeks 0, 1, 2 dan \texttt{mapel[-2:]} untuk mengambil dua elemen terakhir.
+    \item Evaluasi ekspresi keanggotaan \texttt{"Alpro" in mapel}; karena bernilai \textit{True}, cetak pesan konfirmasi jadwal.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/latihan1.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/latihan1.png}%
+    }{%
+        \IfFileExists{image/latihan1.png}{%
+            \includegraphics[width=0.85\textwidth]{image/latihan1.png}%
+        }{%
+            \imageplaceholder{Output Percobaan 1: Membuat dan Mengakses List}%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 1: Membuat dan Mengakses List}
+\end{figure}
+
+\subsubsection{Analisis}
+Percobaan 1 menunjukkan mekanisme pengindeksan berbasis nol (\textit{zero-based indexing}) pada Python. List \texttt{mapel} memiliki 5 elemen sehingga indeks positif yang sah adalah \texttt{0} sampai \texttt{4}, sedangkan indeks negatif yang sah adalah \texttt{-5} sampai \texttt{-1}. Apabila baris \texttt{mapel[-1]} diganti menjadi \texttt{mapel[5]}, interpreter akan membangkitkan galat \texttt{IndexError: list index out of range} karena indeks ke-5 berada di luar rentang maksimum \texttt{len(mapel) - 1 = 4}.
+
+Pada operasi \textit{slicing}, ekspresi \texttt{mapel[0:3]} menerapkan aturan interval semi-terbuka $[0, 3)$: indeks awal \texttt{0} disertakan, sedangkan indeks akhir \texttt{3} tidak disertakan, sehingga mengembalikan tiga elemen pertama (\texttt{['Alpro', 'Matdis', 'PTI']}). Sementara itu, \texttt{mapel[-2:]} memulai irisan dari dua posisi terakhir hingga akhir list, menghasilkan \texttt{['Bahasa Inggris', 'Agama']}. Operator \texttt{in} mempermudah pemeriksaan keberadaan elemen secara deklaratif tanpa harus menulis perulangan pencarian manual.
+
+\subsection{Percobaan 2: Mengubah Isi List}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program.
+    \item Buat list kosong \texttt{keranjang = []}.
+    \item Panggil \texttt{append()} tiga kali untuk menambahkan \texttt{"roti"}, \texttt{"susu"}, dan \texttt{"telur"}.
+    \item Panggil \texttt{insert(1, "keju")} untuk menyisipkan elemen di posisi indeks 1.
+    \item Timpa elemen indeks 0 dengan \texttt{"roti gandum"}.
+    \item Panggil \texttt{remove("susu")} untuk menghapus kemunculan pertama nilai \texttt{"susu"}.
+    \item Panggil \texttt{pop()} untuk mengambil dan menghapus elemen terakhir, lalu cetak nilai yang diambil, kondisi akhir list, dan panjangnya.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/latihan2.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/latihan2.png}%
+    }{%
+        \IfFileExists{image/latihan2.png}{%
+            \includegraphics[width=0.85\textwidth]{image/latihan2.png}%
+        }{%
+            \imageplaceholder{Output Percobaan 2: Mengubah Isi List}%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 2: Mengubah Isi List}
+\end{figure}
+
+\subsubsection{Analisis}
+Percobaan 2 membuktikan sifat \textit{mutable} pada list, di mana struktur dan isi objek list berubah langsung di memori (\textit{in-place}) tanpa membentuk variabel list baru. Setelah tiga pemanggilan \texttt{append()}, list berisi \texttt{['roti', 'susu', 'telur']}. Pemanggilan \texttt{insert(1, "keju")} menggeser elemen mulai indeks 1 ke kanan sehingga list menjadi \texttt{['roti', 'keju', 'susu', 'telur']}. Pengubahan langsung \texttt{keranjang[0] = "roti gandum"} menimpa elemen pertama.
+
+Perbedaan penting terlihat antara metode \texttt{remove()} dan \texttt{pop()}: \texttt{keranjang.remove("susu")} mencari dan menghapus elemen berdasarkan \textbf{nilai} tanpa mengembalikan apa pun (\texttt{None}), sedangkan \texttt{keranjang.pop()} menghapus elemen berdasarkan \textbf{posisi} (bawaannya elemen terakhir, yakni \texttt{"telur"}) sekaligus mengembalikan nilainya agar dapat ditampung ke variabel \texttt{terakhir}. Hasil akhirnya menyisakan dua barang: \texttt{['roti gandum', 'keju']}.
+
+\subsection{Percobaan 3: Mengisi List dari Input dan Plan Akumulator}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program.
+    \item Baca bilangan bulat \texttt{n} dan inisialisasi list kosong \texttt{suhu = []}.
+    \item Jalankan perulangan \texttt{for} dari \texttt{0} hingga \texttt{n - 1} untuk membaca suhu tiap hari sebagai \texttt{float} dan memasukkannya ke \texttt{suhu}.
+    \item Lakukan penelusuran pertama dengan akumulator \texttt{total} untuk menjumlahkan seluruh elemen \texttt{suhu}, kemudian hitung \texttt{rata = total / len(suhu)}.
+    \item Lakukan penelusuran kedua dengan pencacah \texttt{di\_atas} untuk menghitung banyaknya elemen \texttt{s} yang memenuhi \texttt{s > rata}.
+    \item Tampilkan list \texttt{suhu}, rata-rata suhu \texttt{round(rata, 2)}, dan jumlah hari \texttt{di\_atas}.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/latihan3.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/latihan3.png}%
+    }{%
+        \IfFileExists{image/latihan3.png}{%
+            \includegraphics[width=0.85\textwidth]{image/latihan3.png}%
+        }{%
+            \imageplaceholder{Output Percobaan 3: Mengisi List dari Input dan Plan Akumulator}%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 3: Mengisi List dari Input dan Plan Akumulator}
+\end{figure}
+
+\subsubsection{Analisis}
+Percobaan 3 memperlihatkan keunggulan fundamental penyimpanan data di dalam list dibandingkan pemrosesan aliran tunggal (\textit{single-pass}). Untuk mengetahui berapa hari yang suhunya berada di atas rata-rata, nilai rata-rata keseluruhan harus dihitung terlebih dahulu. Dengan menyimpan seluruh masukan ke dalam list \texttt{suhu}, program cukup membaca masukan dari pengguna satu kali, lalu dapat menelusuri list tersebut berulang kali (\textit{multi-pass traversal}): lintasan pertama menjalankan pola akumulator untuk memperoleh rata-rata, dan lintasan kedua menjalankan pola penyaringan serta pencacah bersyarat.
+
+Pada pengujian dengan data uji 5 hari ($31, 29.5, 33, 30, 28$), total akumulasi adalah $151.5$ sehingga rata-ratanya $151.5 / 5 = 30.3$. Pada lintasan kedua, hanya dua elemen yang memenuhi kondisi ketat \texttt{s > 30.3} (yaitu $31.0$ dan $33.0$), sehingga luaran tepat menampilkan 2 hari di atas rata-rata.
+
+\subsection{Percobaan 4: Pencarian Linier Berpenanda}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program.
+    \item Definisikan fungsi \texttt{cari\_posisi(data, target)} dengan penanda \texttt{posisi = -1} dan pencacah indeks \texttt{i = 0}.
+    \item Jalankan perulangan \texttt{while i < len(data) and posisi == -1}: apabila \texttt{data[i] == target}, ubah \texttt{posisi = i}; tingkatkan \texttt{i = i + 1}.
+    \item Kembalikan nilai \texttt{posisi}.
+    \item Siapkan list \texttt{buku}, baca masukan \texttt{judul}, lalu panggil \texttt{hasil = cari\_posisi(buku, judul)}.
+    \item Jika \texttt{hasil == -1}, cetak pesan buku tidak tersedia; selain itu cetak nomor rak \texttt{hasil + 1}.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/latihan4.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/latihan4.png}%
+    }{%
+        \IfFileExists{image/latihan4.png}{%
+            \includegraphics[width=0.85\textwidth]{image/latihan4.png}%
+        }{%
+            \imageplaceholder{Output Percobaan 4: Pencarian Linier Berpenanda}%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 4: Pencarian Linier Berpenanda}
+\end{figure}
+
+\subsubsection{Analisis}
+Percobaan 4 mengimplementasikan algoritma pencarian linier (\textit{linear search}) dengan pola variabel penanda (\textit{flag/sentinel}). Kondisi majemuk \texttt{i < len(data) and posisi == -1} pada perulangan \texttt{while} memiliki dua fungsi penting: menjaga agar indeks \texttt{i} tidak melewati batas panjang list (mencegah \texttt{IndexError}), sekaligus menghentikan iterasi segera setelah elemen target ditemukan (efisiensi pemutusan dini).
+
+Ketika pengguna mencari \texttt{"Dilan"}, kecocokan ditemukan pada indeks ke-2, sehingga fungsi mengembalikan nilai \texttt{2}. Karena penomoran rak bagi manusia dimulai dari 1, program menampilkan \texttt{hasil + 1} yaitu rak nomor 3. Sebaliknya, apabila pengguna memasukkan judul yang tidak ada di list (misalnya \texttt{"Hujan"}), perulangan berakhir setelah \texttt{i} mencapai \texttt{len(data)} dengan nilai \texttt{posisi} tetap \texttt{-1}, sehingga cabang \texttt{if hasil == -1} mencetak pesan bahwa buku tidak tersedia.
+
+\subsection{Percobaan 5: Tuple dan Nilai Ekstrem}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program.
+    \item Definisikan fungsi \texttt{min\_maks(data)} yang menginisialisasi \texttt{terkecil} dan \texttt{terbesar} dengan \texttt{data[0]}.
+    \item Telusuri seluruh elemen \texttt{x} dalam \texttt{data} untuk memperbarui \texttt{terkecil} dan \texttt{terbesar}, lalu kembalikan tuple \texttt{(terkecil, terbesar)}.
+    \item Inisialisasi tuple \texttt{hari} (Senin s.d. Jumat) dan list \texttt{langkah}.
+    \item Panggil \texttt{kecil, besar = min\_maks(langkah)} dan tampilkan keduanya.
+    \item Telusuri indeks \texttt{0} hingga \texttt{len(hari) - 1} menggunakan \texttt{range(len(hari))} untuk mencetak hari beserta jumlah langkahnya.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/latihan5.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/latihan5.png}%
+    }{%
+        \IfFileExists{image/latihan5.png}{%
+            \includegraphics[width=0.85\textwidth]{image/latihan5.png}%
+        }{%
+            \imageplaceholder{Output Percobaan 5: Tuple dan Nilai Ekstrem}%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 5: Tuple dan Nilai Ekstrem}
+\end{figure}
+
+\subsubsection{Analisis}
+Percobaan 5 memperlihatkan dua penerapan utama tipe data \textbf{tuple}. Pertama, tuple \texttt{hari} digunakan untuk menyimpan daftar lima nama hari kerja yang sifatnya tetap dan tidak semestinya berubah selama eksekusi program (\textit{immutable}). Kedua, fungsi \texttt{min\_maks(data)} mengemas dua nilai kembalian sekaligus ke dalam satu tuple \texttt{(terkecil, terbesar)}, yang kemudian diuraikan langsung ke dalam dua variabel terpisah melalui sintaks \textit{tuple unpacking}: \texttt{kecil, besar = min\_maks(langkah)}.
+
+Selain itu, inisialisasi \texttt{terkecil = data[0]} dan \texttt{terbesar = data[0]} menghindari jebakan inisialisasi nilai awal \texttt{0}. Jika \texttt{terkecil} diinisialisasi dengan \texttt{0}, maka pada himpunan langkah yang seluruhnya bernilai positif (terkecil 3900), nilai minimum tidak akan pernah terbarui dan tetap keliru bernilai 0. Penelusuran menggunakan \texttt{for i in range(len(hari))} dipilih karena program perlu memasangkan elemen dari dua koleksi berbeda (\texttt{hari[i]} dan \texttt{langkah[i]}) pada indeks yang bersesuaian.
+
+\subsection{Percobaan 6: Studi Kasus Rekap Nilai Kelas}
+\subsubsection{Algoritma}
+\begin{enumerate}
+    \item Mulai program dan tetapkan konstanta \texttt{KKM = 70}.
+    \item Definisikan empat fungsi terpisah: \texttt{hitung\_rata(data)}, \texttt{cari\_tertinggi(data)}, \texttt{cari\_nama(daftar, target)}, dan \texttt{hitung\_lulus(data)}.
+    \item Baca \texttt{jumlah\_mahasiswa}, lalu isi dua list sejajar \texttt{nama} dan \texttt{nilai} melalui perulangan \texttt{for}.
+    \item Tangani kasus data kosong (\texttt{jumlah\_mahasiswa == 0}); jika tidak kosong, panggil \texttt{hitung\_rata(nilai)} dan \texttt{cari\_tertinggi(nilai)} untuk menampilkan rata-rata kelas serta nilai tertinggi beserta pemiliknya.
+    \item Telusuri list \texttt{nilai} per indeks untuk mencetak seluruh mahasiswa yang nilainya di bawah \texttt{KKM} (atau \texttt{"- tidak ada"} jika semua tuntas).
+    \item Baca nama mahasiswa target, cari menggunakan \texttt{cari\_nama(nama, target)}, tampilkan nilainya jika ditemukan, lalu panggil \texttt{hitung\_lulus(nilai)} untuk menampilkan jumlah lulus, remedial, dan persentase kelulusan kelas.
+    \item Selesai.
+\end{enumerate}
+
+\subsubsection{Hasil / Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Img/studi_kasus.png}{%
+        \includegraphics[width=0.85\textwidth]{Img/studi_kasus.png}%
+    }{%
+        \IfFileExists{image/studi_kasus.png}{%
+            \includegraphics[width=0.85\textwidth]{image/studi_kasus.png}%
+        }{%
+            \IfFileExists{Img/latihan6.png}{%
+                \includegraphics[width=0.85\textwidth]{Img/latihan6.png}%
+            }{%
+                \imageplaceholder{Output Percobaan 6: Studi Kasus Rekap Nilai Kelas}%
+            }%
+        }%
+    }
+    \caption{Hasil/Output Percobaan 6: Studi Kasus Rekap Nilai Kelas}
+\end{figure}
+
+\subsubsection{Analisis}
+Studi kasus ini mengintegrasikan konsep list sejajar (\textit{parallel lists}), fungsi modular, tuple, dan pencarian linier dalam satu program utuh tanpa bergantung pada fungsi bawaan \texttt{sum()}, \texttt{max()}, maupun \texttt{index()}:
+\begin{enumerate}
+    \item \textbf{List Sejajar (\textit{Parallel Lists})}: List \texttt{nama} dan \texttt{nilai} disinkronkan melalui indeks yang sama. Pada fungsi \texttt{cari\_tertinggi(nilai)}, indeks nilai maksimum dilacak lalu dikembalikan bersama nilainya dalam tuple \texttt{(nilai, indeks)}, sehingga program utama dapat langsung mengambil nama pemilik nilai tertinggi melalui \texttt{nama[idx]}.
+    \item \textbf{Pencarian Linier dan Penyaringan}: Fungsi \texttt{cari\_nama(nama, target)} menerapkan pencarian linier berpenanda dengan nilai sentinel \texttt{-1} apabila nama mahasiswa tidak terdaftar. Sementara itu, daftar remedial memanfaatkan penelusuran per indeks \texttt{range(len(nilai))} dan penanda boolean \texttt{ada\_remedial} untuk menangani kondisi ketika seluruh mahasiswa lulus.
+    \item \textbf{Tantangan Tambahan dan Ketahanan Program}: Fungsi \texttt{hitung\_lulus(data)} mengembalikan tuple \texttt{(jumlah\_lulus, jumlah\_remedial)} yang kemudian dipakai untuk menghitung persentase kelulusan kelas. Pada pengujian data contoh modul (4 mahasiswa: Rani 85, Dimas 62, Sinta 91, Bayu 68), program menghasilkan rata-rata \texttt{76.5}, nilai tertinggi \texttt{91.0} oleh Sinta, daftar remedial Dimas dan Bayu, nilai Sinta \texttt{91.0}, serta kelulusan \texttt{50.0\%} (2 lulus, 2 remedial). Penjaga kondisi \texttt{if jumlah\_mahasiswa == 0:} di program utama dan \texttt{if len(data) == 0:} di \texttt{hitung\_rata()} juga mencegah galat \texttt{ZeroDivisionError} dan \texttt{IndexError}.
+\end{enumerate}
+
+% ============================================================
+% KESIMPULAN
+% ============================================================
+\section{KESIMPULAN}
+Berdasarkan serangkaian percobaan dan studi kasus yang dilakukan pada Praktikum Modul 6 mengenai List dan Tuple, dapat ditarik beberapa kesimpulan sebagai berikut:
+\begin{enumerate}
+    \item List pada Python merupakan struktur data koleksi terurut yang bersifat \textit{mutable}, mendukung pengindeksan positif (mulai dari 0) dan negatif (mulai dari -1), pengukuran panjang via \texttt{len()}, pengirisan (\textit{slicing}) dengan batas akhir eksklusif, serta pemeriksaan keanggotaan dengan operator \texttt{in}.
+    \item Operasi perubahan isi list dapat dilakukan secara langsung melalui penugasan indeks maupun metode bawaan seperti \texttt{append()}, \texttt{insert()}, \texttt{remove()} (berdasarkan nilai), dan \texttt{pop()} (berdasarkan posisi sekaligus mengembalikan elemen).
+    \item Penyimpanan data masukan ke dalam list memungkinkan dilakukannya penelusuran ganda (\textit{multi-pass traversal}), sehingga nilai agregat seperti rata-rata dapat dihitung terlebih dahulu sebelum digunakan sebagai pembanding pada penelusuran berikutnya.
+    \item Algoritma pencarian linier berpenanda (\textit{linear search}) dengan kondisi \texttt{while i < len(data) and posisi == -1} mampu menemukan posisi elemen secara aman sekaligus berhenti lebih awal begitu data ditemukan, dan mengembalikan nilai \texttt{-1} bila data tidak ada.
+    \item Tuple bersifat \textit{immutable} sehingga tepat digunakan untuk menyimpan data konstan yang tidak boleh berubah serta untuk mengembalikan banyak nilai sekaligus dari sebuah fungsi melalui mekanisme \textit{tuple unpacking}.
+    \item Penggunaan dua list sejajar (\texttt{nama} dan \texttt{nilai}) yang dipadukan dengan fungsi modular dan penjaga data kosong menghasilkan program rekapitulasi nilai yang terstruktur, akurat, dan tahan terhadap galat runtime tanpa bergantung pada fungsi bawaan \texttt{sum()}, \texttt{max()}, atau \texttt{index()}.
+\end{enumerate}
+
+% ============================================================
+% DAFTAR PUSTAKA
+% ============================================================
+\section{DAFTAR PUSTAKA}
+
+\begin{enumerate}
+    \item Tim Dosen Algoritma dan Pemrograman. (2025). \textit{Modul Praktikum Week 11: List dan Tuple}. Program Studi S1 Sistem Informasi, Fakultas Rekayasa Industri, Telkom University Surabaya.
+
+    \item Python Software Foundation. (2024). \textit{Data Structures (Lists and Tuples) - Python 3.12 Documentation}. Diakses dari \url{https://docs.python.org/3/tutorial/datastructures.html}.
+
+    \item Downey, A. (2015). \textit{Think Python: How to Think Like a Computer Scientist (2nd Edition)}. O'Reilly Media.
+\end{enumerate}
+
+\end{document}
