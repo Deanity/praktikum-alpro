@@ -12,7 +12,9 @@ Repositori ini berisi kumpulan program latihan, studi kasus praktikum, serta min
 - [Week 3: Pola Perulangan (Penelusuran, Kondisi Batas, dan Sentinel)](#-week-3-pola-perulangan-penelusuran-kondisi-batas-dan-sentinel)
 - [Week 4: Pola Pengolahan Data Lanjut (Penyaringan, Nilai Ekstrem, dan Rekapitulasi)](#-week-4-pola-pengolahan-data-lanjut-penyaringan-nilai-ekstrem-dan-rekapitulasi)
 - [Week 5: Fungsi, Parameter, dan Nilai Kembalian](#-week-5-fungsi-parameter-dan-nilai-kembalian)
+- [Week 6: List dan Tuple](#-week-6-list-dan-tuple)
 - [Mini Project: Sistem Manajemen ParkirKu](#-mini-project-sistem-manajemen-parkirku)
+- [MiniGame: Detektif Data (Kasus Hilangnya Soal UAS)](#-minigame-detektif-data-kasus-hilangnya-soal-uas)
 - [Struktur Direktori](#-struktur-direktori)
 - [Cara Menjalankan Kode](#-cara-menjalankan-kode)
 
@@ -133,6 +135,28 @@ Fokus pada modularisasi kode menggunakan fungsi di Python 3 untuk meningkatkan k
 
 ---
 
+## Week 6: List dan Tuple
+
+Mendalami struktur data sekuensial majemuk di Python: manipulasi koleksi data dinamis (*list*) dan data berpasangan/tetap (*tuple*), komputasi agregasi, serta algoritma pencarian dasar.
+
+### Materi Utama:
+1. **Dasar List & Pengindeksan**: Indeks positif dan negatif, pemotongan rentang (*slicing* `[start:stop]`), operator keanggotaan `in`, dan fungsi `len()`.
+2. **Mutasi Data List**: Penambahan elemen via `.append()` dan `.insert()`, pembaruan elemen langsung berbasis indeks, serta penghapusan menggunakan `.remove()` dan `.pop()`.
+3. **Agregasi Data List**: Pola akumulasi total, nilai rata-rata, dan penyaringan berbasis perbandingan dengan ambang statistik (*thresholding*).
+4. **Pencarian Linear (*Linear Search*)**: Pola penelusuran sekuensial dengan *sentinel index* `-1` dan terminasi dini begitu elemen ditemukan.
+5. **Tuple & Multi-Return Value**: Karakteristik *immutable*, fungsi pengembalian nilai majemuk (*tuple return*), serta pembongkaran tuple (*tuple unpacking*).
+
+### Rincian File:
+- `latihan1.py` : Akses list jadwal kuliah via indeks awal/akhir, slicing, pemeriksaan keanggotaan, dan penghitungan panjang list.
+- `latihan2.py` : Operasi manipulasi list keranjang belanja (`append`, `insert`, modifikasi elemen, `remove`, dan `pop`).
+- `latihan3.py` : Pembacaan dinamis data suhu harian ke list, penghitungan rata-rata, dan pencacahan hari dengan suhu di atas rata-rata.
+- `latihan4.py` : Implementasi algoritma pencarian linear untuk menemukan indeks dan nomor rak buku perpustakaan.
+- `latihan5.py` : Penggunaan tuple hari, implementasi fungsi `min_maks()` dengan pengembalian tuple, serta *unpacking* nilai minimum dan maksimum.
+- `studi_kasus.py` : Program Rekap Nilai dan Kelulusan Kelas modular (`hitung_rata`, `cari_tertinggi`, `cari_nama`, `hitung_lulus`, penanganan mahasiswa remedial KKM 70, dan persentase kelulusan).
+- `Laprak/` : Laporan resmi praktikum Modul 6 dalam format LaTeX (`main.tex`) beserta dokumentasi screenshot eksekusi program (`image/`).
+
+---
+
 ## Mini Project: Sistem Manajemen ParkirKu
 
 Proyek berbasis konsol (`MiniProject/`) yang mensimulasikan sistem pencatatan transaksi keluar kendaraan parkir harian secara otomatis dan defensif.
@@ -146,11 +170,24 @@ Proyek berbasis konsol (`MiniProject/`) yang mensimulasikan sistem pencatatan tr
 
 ---
 
+## MiniGame: Detektif Data (Kasus Hilangnya Soal UAS)
+
+Program simulasi investigasi berbasis logika konsol (`MiniGame/kasus.py`) untuk menganalisis data log CCTV, alibi rapat daring, dan rekaman kartu akses guna memecahkan misteri hilangnya soal UAS di Ruang Dosen.
+
+### Fitur Utama:
+- **Analisis Log CCTV**: Rekonstruksi pergerakan orang dan penyaringan ruangan serta jendela waktu krusial (pukul 13.00–16.00).
+- **Verifikasi Alibi (*Rapat Daring*)**: Pengecekan anggota rapat untuk mengeliminasi orang yang memiliki alibi valid.
+- **Pencacahan Akses Kartu RFID**: Perhitungan frekuensi penempelan kartu akses masuk ke Ruang Dosen.
+- **Kesimpulan Investigasi**: Algoritma pelacakan tersangka utama berdasarkan akses terbanyak tanpa alibi, didukung mekanisme pemutus seri (*tie-breaker*) berbasis urutan kemunculan terawal dan pengujian kasus batas (*edge cases*).
+
+---
+
 ## Struktur Direktori
 
 ```text
 Praktikum-Alpro/
 ├── Week-1/
+│   ├── Laprak/
 │   ├── latihan1.py
 │   ├── latihan2.py
 │   ├── latihan3.py
@@ -158,6 +195,7 @@ Praktikum-Alpro/
 │   ├── studi_kasus.py
 │   └── Readme.md
 ├── Week-2/
+│   ├── Laprak/
 │   ├── latihan1.py
 │   ├── latihan2.py
 │   ├── latihan3.py
@@ -171,12 +209,14 @@ Praktikum-Alpro/
 │   ├── latihan4.py
 │   └── Readme.md
 ├── Week-4/
+│   ├── Laprak/
 │   ├── latihan1.py
 │   ├── latihan2.py
 │   ├── latihan3.py
 │   ├── studi_kasus.py
 │   └── Readme.md
 ├── Week-5/
+│   ├── Laprak/
 │   ├── latihan1.py
 │   ├── latihan2.py
 │   ├── latihan3.py
@@ -184,11 +224,21 @@ Praktikum-Alpro/
 │   ├── latihan5.py
 │   ├── studi_kasus.py
 │   └── Readme.md
+├── Week-6/
+│   ├── Laprak/
+│   ├── latihan1.py
+│   ├── latihan2.py
+│   ├── latihan3.py
+│   ├── latihan4.py
+│   ├── latihan5.py
+│   └── studi_kasus.py
 ├── MiniProject/
 │   ├── help.py
 │   ├── parkir.py
 │   ├── parkir2.py
 │   └── Readme.md
+├── MiniGame/
+│   └── kasus.py
 └── Readme.md
 ```
 
@@ -199,7 +249,7 @@ Praktikum-Alpro/
 1. Buka terminal atau Command Prompt / PowerShell.
 2. Masuk ke direktori folder praktikum yang ingin dijalankan, misalnya:
    ```bash
-   cd Week-5
+   cd Week-6
    ```
 3. Jalankan berkas program menggunakan interpreter Python 3:
    ```bash
@@ -211,4 +261,9 @@ Praktikum-Alpro/
    ```bash
    cd MiniProject
    python parkir.py
+   ```
+5. Untuk menjalankan MiniGame Detektif Data:
+   ```bash
+   cd MiniGame
+   python kasus.py
    ```
